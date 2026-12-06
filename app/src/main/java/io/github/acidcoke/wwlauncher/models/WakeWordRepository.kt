@@ -129,7 +129,17 @@ class WakeWordRepository(private val context: Context, private val db: AppDataba
             if (existing == null) {
                 dao.upsert(entity)
             } else if (existing.manifestJson != text) {
-                dao.update(existing.copy(manifestJson = text, modelPath = entity.modelPath, modelVersion = manifest.version, phrase = manifest.wakeWord))
+                // A preset (Low/Medium/High) chosen for the old model stays that preset for the new one,
+                // whose cutoff may differ; a custom cutoff is kept as it is.
+                val oldCutoff = runCatching { ModelManifest.parse(existing.manifestJson).micro.probabilityCutoff }.getOrNull()
+                val cutoff = oldCutoff?.let { Sensitivity.of(existing.cutoff, it, id) }
+                    ?.cutoff(manifest.micro.probabilityCutoff, id) ?: existing.cutoff
+                dao.update(
+                    existing.copy(
+                        manifestJson = text, modelPath = entity.modelPath, modelVersion = manifest.version,
+                        phrase = manifest.wakeWord, cutoff = cutoff,
+                    ),
+                )
             }
             if (existing != null) {
                 Sensitivity.migrated(existing.cutoff, manifest.micro.probabilityCutoff, id)?.let { dao.setSensitivity(id, it, existing.windowSize) }
