@@ -213,6 +213,7 @@ class WakeWordRepository(private val context: Context, private val db: AppDataba
         const val STOP_ID = "stop"
 
         /** Spellings of invented names that a speech recogniser lexicon can express (plan §7.4). */
-        val DEFAULT_SPOKEN_AS = mapOf("okay_nabu" to "okay nah boo", "hey_mycroft" to "hey my croft")
+        // hey_dobby is trained on German; the German Vosk model knows "do" and "bi" but not "dobby".
+        val DEFAULT_SPOKEN_AS = mapOf("okay_nabu" to "okay nah boo", "hey_mycroft" to "hey my croft", "hey_dobby" to "hey do bi")
     }
 }

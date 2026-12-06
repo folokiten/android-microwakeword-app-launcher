@@ -7,6 +7,7 @@
 | TFLite audio microfrontend | `third_party/microfrontend/tensorflow/...` | PyPI `pymicro-features` 2.0.2 (TensorFlow Authors) | Apache-2.0 |
 | KissFFT | `third_party/microfrontend/kissfft` | PyPI `pymicro-features` 2.0.2 (Mark Borgerding) | BSD-3-Clause (header of `kiss_fft.cc`) |
 | Wake word models `okay_nabu`, `hey_jarvis`, `hey_mycroft`, `alexa` | `app/src/main/assets/wakeword` | PyPI `pymicro-wakeword` 2.5.0 (models by Kevin Ahrendt, from esphome/micro-wake-word-models) | Apache-2.0 |
+| `hey_dobby` model | `app/src/main/assets/wakeword/hey_dobby.*` | trained privately by the project owner with microWakeWord (author "privat" in its manifest) | the owner's own model |
 | `stop` model | `app/src/main/assets/wakeword/stop.*` | github.com/kahrendt/microWakeWord, release `stop` | **To confirm before publishing** (plan §7.1): the file is a release asset of that repository; check its licence covers redistribution. |
 | Vosk Android | Maven `com.alphacephei:vosk-android` | alphacephei.com | Apache-2.0 |
 | Vosk speech models | downloaded on demand, not bundled | alphacephei.com/vosk/models | per model (mostly Apache-2.0) |

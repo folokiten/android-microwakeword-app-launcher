@@ -4,7 +4,7 @@ An Android app that listens for [microWakeWord](https://github.com/OHF-Voice/mic
 device and opens the app you bound to each one. Hands-free, also from the lock screen. Nothing leaves the phone.
 
 - Several wake words at once, each bound to an app (many-to-one: several words may open the same app).
-- Bundled models: *Okay Nabu*, *Hey Jarvis*, *Hey Mycroft*, *Alexa*, plus the internal *Stop* model. Custom models
+- Bundled models: *Okay Nabu*, *Hey Jarvis*, *Hey Mycroft*, *Alexa*, *Hey Dobby* (German), plus the internal *Stop* model. Custom models
   install from files, a zip, a link or "Open with".
 - Say **"Stop"** right after an unwanted launch: it returns to the home screen and records a false positive.
 - A false-positive list you can edit: captured, recorded, imported and typed entries. Audio entries suppress
